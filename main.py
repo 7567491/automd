@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-微信公众号文章自动化发布系统主入口
+AutoMD - Markdown到微信公众号发布工具
 """
 import sys
 import argparse
@@ -14,8 +14,8 @@ from cover_config import get_cover_for_title, get_cover_for_content
 
 def main():
     """主函数"""
-    parser = argparse.ArgumentParser(description='微信公众号文章自动化发布工具')
-    parser.add_argument('file_path', help='要处理的文件路径(.md或.html)')
+    parser = argparse.ArgumentParser(description='AutoMD - Markdown到微信公众号发布工具')
+    parser.add_argument('file_path', help='要处理的Markdown文件路径(.md)')
     parser.add_argument('--title', help='文章标题(可选，会从文件中提取)')
     parser.add_argument('--cover', default='/mnt/www/blog/cc.jpg',
                         help='封面图片路径(默认:/mnt/www/blog/cc.jpg)')
@@ -37,8 +37,8 @@ def main():
         content = file_processor.read_file(args.file_path)
 
         # 转换格式
-        logger.info("转换为微信公众号格式")
-        wechat_content = content_converter.convert_to_wechat(content, args.file_path, wechat_client)
+        logger.info("转换Markdown为HTML格式")
+        wechat_content = content_converter.convert_to_wechat(content, args.file_path)
 
         # 确定标题和封面
         title = args.title or file_processor.extract_title(content, args.file_path)

@@ -1,123 +1,122 @@
-# 微信公众号文章自动化发布系统详细设计
+# AutoMD 详细设计文档
 
 ## 系统架构
 
-### 整体架构设计
+### 精简架构设计
 ```
-用户输入文件 -> 文件解析器 -> 格式转换器 -> 微信API客户端 -> 公众号草稿箱
-     |              |             |              |
-     v              v             v              v
-  md/html文件    文档结构化    微信样式化      API调用
+用户输入.md文件 -> 文件读取器 -> Markdown转换器 -> 微信API客户端 -> 公众号草稿箱
+       |              |             |              |
+       v              v             v              v
+    Markdown文件    结构解析     HTML生成        API调用
 ```
 
 ## 核心模块设计
 
 ### 1. 文件处理模块 (FileProcessor)
-**功能**: 读取和解析输入文件
-- `read_file(filepath)`: 读取Markdown或HTML文件
-- `detect_file_type(filepath)`: 自动检测文件类型
-- `validate_file(content)`: 验证文件内容合法性
+**保留功能**:
+- `read_file(filepath)`: 读取.md文件，支持UTF-8/GBK编码
+- `extract_title(content)`: 从Markdown内容提取H1标题
+- `validate_file(content)`: 验证Markdown文件合法性
 
-### 2. 格式转换模块 (ContentConverter)
-**功能**: 将原始内容转换为微信公众号样式
-- `markdown_to_wechat(content)`: Markdown转微信格式
-- `html_to_wechat(content)`: HTML转微信格式
-- `apply_wechat_styles(content)`: 应用微信公众号样式规范
-- `process_images(content)`: 处理图片链接和样式
-- `format_code_blocks(content)`: 格式化代码块
+**删除功能**: HTML文件处理、URL读取功能
+
+### 2. 内容转换模块 (ContentConverter)
+**保留功能**:
+- `markdown_to_wechat(content)`: Markdown转换为HTML
+- 使用标准markdown库进行转换
+- 基础语法支持：标题、段落、列表、代码块、表格
+
+**删除功能**:
+- `html_to_wechat()` - HTML处理功能
+- `apply_wechat_styles()` - 复杂样式应用
+- `process_images()` - 图片下载和处理
+- `clean_text_content()` - 文本深度清理
+- URL图片处理、WebP转换等功能
 
 ### 3. 微信API客户端模块 (WeChatAPIClient)
-**功能**: 与微信公众号API交互
-- `__init__()`: 从环境变量读取认证信息
+**保留功能**:
 - `get_access_token()`: 获取访问令牌
-- `upload_media(filepath)`: 上传媒体文件(封面图)
-- `create_draft(title, content, thumb_media_id)`: 创建草稿
-- `handle_api_error(response)`: 处理API错误
+- `create_draft(title, content, cover)`: 创建草稿
+- `upload_media(filepath)`: 上传封面图片
+- `handle_api_error()`: API错误处理
+
+**保留但简化**: 移除复杂的图片处理逻辑
 
 ### 4. 配置管理模块 (ConfigManager)
-**功能**: 管理系统配置和环境变量
-- `load_env_vars()`: 加载环境变量
-- `validate_config()`: 验证配置完整性
-- `get_wechat_credentials()`: 获取微信认证信息
+**完全保留**: 负责微信API凭证管理
 
-### 5. 日志管理模块 (LogManager)
-**功能**: 记录系统运行日志
-- `setup_logger()`: 初始化日志器
-- `log_info/warning/error()`: 不同级别日志记录
+### 5. 日志模块 (Logger)
+**完全保留**: 记录处理过程和错误信息
 
 ## 数据流设计
 
-### 输入数据格式
+### 简化的输入格式
 ```python
 {
-    "file_path": "string",      # 输入文件路径
-    "title": "string",          # 文章标题(可选，从文件提取)
-    "cover_image": "string"     # 封面图路径(默认:/mnt/www/blog/cc.jpg)
+    "file_path": "string",     # .md文件路径
+    "title": "string",         # 可选，默认从文件提取
+    "cover_image": "string"    # 封面图本地路径
 }
 ```
 
-### 输出数据格式
+### 输出格式
 ```python
 {
-    "success": "boolean",       # 操作是否成功
-    "draft_id": "string",       # 草稿ID(成功时)
-    "message": "string",        # 状态消息
-    "errors": ["string"]        # 错误信息列表
+    "success": "boolean",      # 处理结果
+    "draft_id": "string",      # 草稿ID
+    "message": "string",       # 状态消息
+    "errors": ["string"]       # 错误列表
 }
 ```
 
-## API设计
+## Markdown转换规则
 
-### 微信公众号API调用
-1. **获取Access Token**
-   - URL: `https://api.weixin.qq.com/cgi-bin/token`
-   - 参数: grant_type, appid, secret
+### 支持的语法
+- **标题**: H1-H6转换为对应HTML标签
+- **段落**: 自动添加p标签
+- **列表**: 有序/无序列表转换
+- **代码**: 内联代码和代码块
+- **表格**: Markdown表格转HTML表格
+- **链接**: 自动转换为a标签
+- **强调**: 粗体和斜体
 
-2. **上传临时素材**
-   - URL: `https://api.weixin.qq.com/cgi-bin/media/upload`
-   - 方法: POST multipart/form-data
+### 不支持的功能
+- 图片自动下载处理
+- 复杂样式定制
+- HTML标签清理
+- 响应式布局优化
 
-3. **新增草稿**
-   - URL: `https://api.weixin.qq.com/cgi-bin/draft/add`
-   - 方法: POST JSON
+## 错误处理
 
-## 样式转换规则
+### API错误
+- Token过期：自动重新获取
+- 上传失败：记录错误并终止
+- 网络超时：最多重试3次
 
-### Markdown到微信转换
-- 标题: 使用微信公众号标题样式
-- 段落: 适配微信行间距和字体大小
-- 代码块: 添加背景色和边框样式
-- 列表: 转换为微信支持的列表格式
-- 图片: 处理为微信兼容的img标签
+### 文件错误
+- 文件不存在：提示用户确认路径
+- 编码错误：尝试UTF-8和GBK编码
+- Markdown格式错误：记录警告继续处理
 
-### HTML到微信转换
-- 清理不支持的CSS样式
-- 转换字体和颜色为微信兼容格式
-- 优化表格显示
-- 处理响应式图片
+## 性能优化
 
-## 错误处理机制
+### 缓存策略
+- Access Token缓存复用
+- 避免重复文件读取
 
-### API错误处理
-- Token过期: 自动重新获取
-- 网络超时: 重试机制(最多3次)
-- 文件上传失败: 记录错误并继续处理文本
+### 资源管理
+- 及时关闭文件句柄
+- 内存使用优化
+- API调用频率控制
 
-### 文件处理错误
-- 文件不存在: 提示用户检查路径
-- 格式不支持: 列出支持的格式
-- 编码错误: 尝试多种编码方式
+## 测试策略
 
-## 性能优化策略
+### 单元测试
+- 文件读取功能测试
+- Markdown转换测试
+- API调用模拟测试
 
-### 1. 缓存机制
-- Access Token缓存(有效期内复用)
-- 样式模板缓存
-
-### 2. 异步处理
-- 文件读取和网络请求异步执行
-- 批量处理时并发上传
-
-### 3. 资源管理
-- 及时释放文件句柄
-- 限制并发请求数量
+### 集成测试
+- 端到端流程测试
+- 错误场景测试
+- 性能基准测试
