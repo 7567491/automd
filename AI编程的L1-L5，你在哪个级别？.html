@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI编程工具从代码补全(L1)到任务自动化(L2)、项目自动化(L3)、AI软件工程师(L4)和AI开发团队(L5)的详细分析。">
+    <title>AI编程的L1-L5，你在哪个级别？ | 捷克船长的Claude Code实践</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 40px;
+            border-left: 4px solid #3498db;
+            padding-left: 15px;
+        }
+        h3 {
+            color: #7f8c8d;
+            margin-top: 30px;
+        }
+        .author-info {
+            text-align: center;
+            font-style: italic;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            padding: 15px;
+            background-color: #ecf0f1;
+            border-radius: 5px;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 20px auto;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .img-caption {
+            text-align: center;
+            font-style: italic;
+            color: #7f8c8d;
+            margin-top: -10px;
+            margin-bottom: 20px;
+            font-size: 0.9em;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .intro-box {
+            background-color: #e8f4f8;
+            border-left: 4px solid #3498db;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        .conclusion-box {
+            background-color: #f0f8f0;
+            border: 2px solid #27ae60;
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 8px;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ecf0f1;
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+        .level-tag {
+            background-color: #3498db;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+        .contact-section {
+            margin-top: 50px;
+            padding: 30px;
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+        }
+        .qr-container {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+        }
+        .qr-box {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            max-width: 250px;
+        }
+        .qr-code {
+            width: 180px;
+            height: 180px;
+            border-radius: 10px;
+            border: 3px solid #f0f0f0;
+            display: block;
+            margin: 0 auto;
+        }
+        .qr-text {
+            margin: 15px 0 5px 0;
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 1.1em;
+        }
+        .qr-subtitle {
+            margin: 0 0 10px 0;
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+        .contact-benefits {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 25px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            background: rgba(255,255,255,0.2);
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-size: 0.9em;
+            backdrop-filter: blur(10px);
+        }
+        .benefit-icon {
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            body {
+                padding: 10px;
+            }
+            h1 {
+                font-size: 1.5em;
+            }
+            table {
+                font-size: 0.9em;
+            }
+            .contact-section {
+                padding: 20px 15px;
+            }
+            .contact-benefits {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            .qr-code {
+                width: 150px;
+                height: 150px;
+            }
+            .qr-box {
+                padding: 20px;
+                max-width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>AI编程的L1-L5，你在哪个级别？</h1>
+
+        <div class="author-info">
+            <strong>作者：捷克船长</strong><br>
+            分享Claude Code使用经验与AI编程工具实践
+        </div>
+
+        <div class="intro-box">
+            <p><strong>编程行业正经历AI编程工具带来的快速变革</strong>，从基础的代码补全到全栈软件开发生命周期。让我们借用自动驾驶汽车的术语，将这些工具划分为五个级别：L1到L5。</p>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>级别</th>
+                    <th>主要方法</th>
+                    <th>热门产品示例</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="level-tag">L1</span></td>
+                    <td>代码级补全</td>
+                    <td>GitHub Copilot, Tabby</td>
+                </tr>
+                <tr>
+                    <td><span class="level-tag">L2</span></td>
+                    <td>任务级代码生成<br/>工单转代码<br/>IDE聊天助手</td>
+                    <td>ChatGPT, Claude<br/>aider, cline, 16x Prompt<br/>Cursor, Continue, PearAI, Windsurf</td>
+                </tr>
+                <tr>
+                    <td><span class="level-tag">L3</span></td>
+                    <td>项目级生成<br/>工单转PR<br/>提示转UI</td>
+                    <td>Claude Code, Codegen, Sweep<br/>Pythagora, Plandex<br/>v0</td>
+                </tr>
+                <tr>
+                    <td><span class="level-tag">L4</span></td>
+                    <td>PRD转产品<br/>AI软件工程师</td>
+                    <td>bolt.new, Trickle, Lovable<br/>Devin, Genie, Engine, devlo, Gru</td>
+                </tr>
+                <tr>
+                    <td><span class="level-tag">L5</span></td>
+                    <td>AI开发团队</td>
+                    <td>AutoDev, MetaGPT, MGX</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p>2025年6月AI编程格局的二维象限可视化图（<a href="https://paradite.github.io/ai-coding/" target="_blank">查看在线版本</a>）：</p>
+
+        <img src="1.webp" alt="AI编程格局的二维象限可视化">
+        <div class="img-caption">AI编程格局的二维象限可视化</div>
+
+        <h2><span class="level-tag">L1</span> 代码补全</h2>
+
+        <p>在基础层面，GitHub Copilot等L1工具专注于代码补全。</p>
+
+        <img src="2.webp" alt="GitHub Copilot">
+        <div class="img-caption">GitHub Copilot在代码补全方面表现出色</div>
+
+        <p>这些工具对开发者很有用，通过智能建议和补全来简化编程过程。如今它们已成为现代开发环境的标准配置，为更先进的AI编程工具铺平了道路。</p>
+
+        <h3>代码补全 (L1) 产品</h3>
+        <p><strong>付费版：</strong></p>
+        <ul>
+            <li>GitHub Copilot</li>
+            <li>Tabnine</li>
+            <li>Amazon CodeWhisperer</li>
+        </ul>
+
+        <p><strong>开源：</strong></p>
+        <ul>
+            <li>Tabby</li>
+            <li>CodeT5</li>
+            <li>StarCoder</li>
+        </ul>
+
+        <h2><span class="level-tag">L2</span> 任务级自动化</h2>
+
+        <p>L2专注于任务级自动化。</p>
+
+        <img src="3.webp" alt="ChatGPT">
+        <div class="img-caption">ChatGPT是一个多功能的大语言模型，可以协助编程任务</div>
+
+        <p>然而，使用大语言模型进行编程任务可能具有挑战性。我们需要精心制作的提示词和相关的源代码上下文来最大化其效果。</p>
+
+        <img src="4.webp" alt="16x Prompt">
+        <div class="img-caption">16x Prompt - 专业的AI编程提示工具</div>
+
+        <p>这些工具正在进入市场，为开发者与AI编程助手交互提供更友好的界面。</p>
+
+        <h3>任务级自动化 (L2) 产品</h3>
+        <p><strong>大语言模型：</strong></p>
+        <ul>
+            <li>ChatGPT</li>
+            <li>Claude</li>
+            <li>Gemini</li>
+        </ul>
+
+        <p><strong>工作流自动化工具：</strong></p>
+        <ul>
+            <li>aider</li>
+            <li>cline</li>
+            <li>16x Prompt</li>
+        </ul>
+
+        <p><strong>IDE扩展：</strong></p>
+        <ul>
+            <li>Continue</li>
+            <li>PearAI</li>
+        </ul>
+
+        <p><strong>集成开发环境：</strong></p>
+        <ul>
+            <li>Cursor</li>
+            <li>Windsurf</li>
+        </ul>
+
+        <h2><span class="level-tag">L3</span> 项目级自动化</h2>
+
+        <img src="5.webp" alt="OpenAI Codex">
+        <div class="img-caption">OpenAI Codex展示了从任务到PR的端到端自动化</div>
+
+        <p>L3工具的一个关键特性是能够在单个界面内自动化软件开发流程的多个步骤。然而，这些系统还处于初级阶段，能够管理相对简单的编程项目和任务。</p>
+
+        <h3>项目级自动化 (L3) 产品</h3>
+        <p><strong>一方模型提供商工具：</strong></p>
+        <ul>
+            <li>Claude Code</li>
+            <li>OpenAI Codex</li>
+        </ul>
+
+        <p><strong>付费版：</strong></p>
+        <ul>
+            <li>Sweep</li>
+            <li>Codegen</li>
+        </ul>
+
+        <p><strong>免费版：</strong></p>
+        <ul>
+            <li>v0 (Vercel)</li>
+        </ul>
+
+        <p><strong>部分开源：</strong></p>
+        <ul>
+            <li>Pythagora</li>
+            <li>Plandex</li>
+        </ul>
+
+        <h2><span class="level-tag">L4</span> AI软件工程师</h2>
+
+        <p>L4标志着从人为驱动的编程向AI驱动的软件开发的关键转变。开发代理能够理解高级需求并将其转换为可工作的代码。它们被设想能够访问终端和部署工具，能够管理整个软件开发任务范围。</p>
+
+        <img src="6.webp" alt="Marblism">
+        <div class="img-caption">使用Marblism制作的示例项目</div>
+
+        <img src="7.webp" alt="SWE-bench验证排行榜">
+        <div class="img-caption">SWE-bench验证排行榜（截至2024年12月19日）</div>
+
+        <p>这些先进的系统能够解释产品需求，管理代码部署，并在最小的人工干预下维护软件应用程序。</p>
+
+        <h3>AI软件工程师 (L4) 产品</h3>
+        <p><strong>专注全栈Web开发：</strong></p>
+        <ul>
+            <li>bolt.new</li>
+            <li>Lovable</li>
+            <li>Trickle</li>
+        </ul>
+
+        <p><strong>已发布，公开可用：</strong></p>
+        <ul>
+            <li>Devin</li>
+            <li>Genie</li>
+        </ul>
+
+        <p><strong>已发布，需要联系销售/加入：</strong></p>
+        <ul>
+            <li>Engine</li>
+            <li>devlo</li>
+        </ul>
+
+        <p><strong>即将推出/等待列表/申请早期访问：</strong></p>
+        <ul>
+            <li>Gru</li>
+        </ul>
+
+        <h2><span class="level-tag">L5</span> AI开发团队</h2>
+
+        <p>然而，在论文中仅使用了"单个GPT-4代理"进行评估。</p>
+
+        <img src="8.webp" alt="AutoDev">
+        <div class="img-caption">AutoDev让AI代理通过在代码库中执行多个操作来实现给定目标</div>
+
+        <p>这个类别中的另一个产品是MGX。它由MetaGPT团队设计，目前处于等待列表状态。</p>
+
+        <img src="9.webp" alt="MGX">
+        <div class="img-caption">MetaGPT团队的MGX落地页</div>
+
+        <img src="10.webp" alt="GPT-5">
+        <div class="img-caption">Sam Altman在Reddit AMA中关于GPT-5发布日期的回应</div>
+
+        <p>我们可以看到一个未来，AI系统能够复制整个软件开发团队，在软件创建的不同方面进行编程和协作。</p>
+
+        <h3>AI开发团队 (L5) 产品</h3>
+        <p><strong>研究项目：</strong></p>
+        <ul>
+            <li>AutoDev</li>
+            <li>MetaGPT</li>
+        </ul>
+
+        <p><strong>等待列表/即将推出：</strong></p>
+        <ul>
+            <li>MGX</li>
+        </ul>
+
+        <h2>哪个级别适合你？</h2>
+
+        <p>选择合适的AI编程工具取决于你的具体需求：</p>
+        <ul>
+            <li><strong>初学者或个人开发者</strong>：从L1工具开始，如GitHub Copilot</li>
+            <li><strong>有经验的开发者</strong>：L2工具如Claude、16x Prompt能显著提升效率</li>
+            <li><strong>小团队或创业公司</strong>：L3工具可以快速构建MVP</li>
+            <li><strong>企业级项目</strong>：L4工具适合复杂的全栈开发需求</li>
+            <li><strong>大型组织</strong>：L5工具可能是未来的发展方向</li>
+        </ul>
+
+        <h2>展望未来</h2>
+
+        <div class="conclusion-box">
+            <p>随着AI继续成熟，我们可以期待更复杂的工具重新定义编程格局，使开发者能够专注于更高级别的任务，而AI处理软件开发的常规方面。</p>
+
+            <p><strong>个人建议</strong>：作为一名Claude Code的深度使用者，我建议从L2级别的工具开始，逐步熟悉AI编程的工作流程。这不仅能立即提升你的生产力，还能为接受更高级别的AI工具做好准备。</p>
+        </div>
+
+        <div class="contact-section">
+            <h3 style="text-align: center; color: #3498db; margin-bottom: 20px;">🚀 欢迎加我好友，一起探索Claude Code的高效用法！</h3>
+
+            <div class="qr-container">
+                <div class="qr-box">
+                    <img src="QR.jpg" alt="扫码加好友" class="qr-code">
+                    <p class="qr-text">扫描二维码添加好友</p>
+                    <p class="qr-subtitle">一起分享AI编程经验</p>
+                </div>
+            </div>
+
+            <div class="contact-benefits">
+                <div class="benefit-item">
+                    <span class="benefit-icon">💡</span>
+                    <span>Claude Code实用技巧分享</span>
+                </div>
+                <div class="benefit-item">
+                    <span class="benefit-icon">🔧</span>
+                    <span>AI编程工具评测与对比</span>
+                </div>
+                <div class="benefit-item">
+                    <span class="benefit-icon">📚</span>
+                    <span>最新AI编程资讯</span>
+                </div>
+                <div class="benefit-item">
+                    <span class="benefit-icon">🤝</span>
+                    <span>技术交流与问题解答</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <hr>
+            <p><strong>关于作者</strong></p>
+            <p>捷克船长，AI编程工具的早期实践者和推广者，专注于Claude Code等AI编程工具的应用与分享。希望通过实际经验帮助更多开发者拥抱AI时代的编程方式。</p>
+
+            <p style="margin-top: 20px; font-size: 0.8em; color: #95a5a6;">
+                本文内容基于16x Engineer的《AI Coding Evolution and Landscape: L1 to L5》改编翻译，结合个人Claude Code使用经验整理。<br>
+                创建时间：2024年9月 | 适配移动端和公众号阅读
+            </p>
+        </div>
+    </div>
+</body>
+</html>
